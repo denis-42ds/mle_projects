@@ -12,6 +12,12 @@ with DAG(
     on_success_callback=send_telegram_success_message,
     on_failback_callback=send_telegram_failure_messagee) as dag:
 )
+
+create_step = PythonOperator(task_id='create_table', python_callable=create_table)
 extract_step = PythonOperator(task_id='extract', python_callable=extract)
 transform_step = PythonOperator(task_id='transform', python_callable=transform)
 load_step = PythonOperator(task_id='load', python_callable=load)
+
+create_step >> extract_step
+extract_step >> transform_step
+transform_step >> load_step
