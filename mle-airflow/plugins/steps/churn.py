@@ -83,5 +83,6 @@ def transform(**kwargs):
     """
     ti = kwargs['ti']
     data = ti.xcom_pull(task_ids='extract', keys='extracted_data')
-        data['target'] = (data['end_date'] != 'No').astype(int)
+    data['target'] = (data['end_date'] != 'No').astype(int)
+    data['end_date'].replace({'No': None}, inplace=True)
     ti.xcom_push('transformed_data', data)

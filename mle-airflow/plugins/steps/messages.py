@@ -5,7 +5,7 @@ from airflow.providers.telegram.hooks.telegram import TelegramHook
 def send_telegram_success_message(context):
     hook = TelegramHook(telegram_conn_id='test',
                         token=os.getenv('BOT_TOKEN'),
-                        chat_id=os.getenv('CHAT_ID')
+                        chat_id=os.getenv('CHAT_ID'))
     
     dag = context['dag']
     run_id = context['run_id']
@@ -16,7 +16,7 @@ def send_telegram_success_message(context):
 def send_telegram_failure_message(context):
     hook = TelegramHook(telegram_conn_id='test',
                         token=os.getenv('BOT_TOKEN'),
-                        chat_id=os.getenv('CHAT_ID')
+                        chat_id=os.getenv('CHAT_ID'))
     
     run_id = context['run_id']
     task_instance_key_str = context['task_instance_key_str']
