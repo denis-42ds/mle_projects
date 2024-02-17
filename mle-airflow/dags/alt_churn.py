@@ -6,12 +6,13 @@ from steps.messages import send_telegram_success_message, send_telegram_failure_
 
 with DAG(
     dag_id='alt_churn',
-    schedule='@once',
+    schedule_interval='@once',
     start_date=pendulum.datetime(2024, 2, 1, tz="UTC"),
     catchup=False,
     tags=["ETL"],
     on_success_callback=send_telegram_success_message,
-    on_failure_callback=send_telegram_failure_message) as dag:
+    on_failure_callback=send_telegram_failure_message
+) as dag:
 
     create_step = PythonOperator(task_id='create_table', python_callable=create_table)
     extract_step = PythonOperator(task_id='extract', python_callable=extract)
