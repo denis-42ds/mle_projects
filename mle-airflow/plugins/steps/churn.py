@@ -34,7 +34,7 @@ def create_table():
                             Column('dependents', String),
                             Column('multiple_lines', String),
                             Column('target', Integer),
-                            UniqueConstraint('customer_id', name='uq_customer_id')
+                            UniqueConstraint('customer_id', name='alt_uq_customer_id')
                            )
     
     if not sqlalchemy.inspect(db_conn).has_table(alt_users_churn.name):
@@ -62,13 +62,23 @@ def extract(**kwargs):
     conn.close()
     ti.xcom_push('extracted_data', data)
 
+def transform(**kwargs):
+    """
+    Transform task
+    """
+    ti = kwargs['ti']
+    data = ti.xcom_pull(task_ids='extract', key='extracted_data')
+    data['target'] = (data['end_date'] != 'No').astype(int)
+    data['end_date'].replace({'No': None}, inplace=True)
+    ti.xcom_push('transformed_data', data)
+
 def load(**kwargs):
     """
     Load task
     """
     ti = kwargs['ti']
     hook = PostgresHook('destination_db')
-    data = ti.xcom_pull(task_ids='transform', keys='transformed_data')
+    data = ti.xcom_pull(task_ids='transform', key='transformed_data')
     hook.insert_rows(
         table="alt_users_churn",
         replace=True,
@@ -76,13 +86,3 @@ def load(**kwargs):
         replace_index=['customer_id'],
         rows=data.values.tolist()
     )
-
-def transform(**kwargs):
-    """
-    Transform task
-    """
-    ti = kwargs['ti']
-    data = ti.xcom_pull(task_ids='extract', keys='extracted_data')
-    data['target'] = (data['end_date'] != 'No').astype(int)
-    data['end_date'].replace({'No': None}, inplace=True)
-    ti.xcom_push('transformed_data', data)
