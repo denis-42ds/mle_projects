@@ -4,6 +4,6 @@
 
 .dvc/
 catboost_info/
-#cv_results/
-#data/
-#models/
+cv_results/
+data/
+models/

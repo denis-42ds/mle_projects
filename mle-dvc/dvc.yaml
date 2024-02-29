@@ -16,7 +16,11 @@ stages:
     params:
       - index_col
       - target_col
+      - one_hot_drop
       - class_weight
+      - class_weights
+      - C
+      - penalty
     outs:
       - models/fitted_model.pkl
   evaluate_model:
@@ -27,6 +31,7 @@ stages:
     params:
       - index_col
       - target_col
+      - one_hot_drop
       - n_splits
       - n_jobs
       - metrics

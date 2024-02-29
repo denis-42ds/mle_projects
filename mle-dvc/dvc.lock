@@ -24,29 +24,33 @@ stages:
       size: 823592
     - path: scripts/fit.py
       hash: md5
-      md5: 3c8cb19ed8f8f0aca9aed1639bdbde00
-      size: 1203
+      md5: defefcc86c0903d63eb71fc9c9d0356f
+      size: 1303
     params:
       params.yaml:
+        C: 1.0
         class_weight: balanced
+        class_weights: Balanced
         index_col: customer_id
+        one_hot_drop: if_binary
+        penalty: l2
         target_col: target
     outs:
     - path: models/fitted_model.pkl
       hash: md5
-      md5: 859ea7437d7cee2b31be6592bc3caefe
+      md5: aec81031972ac6fc9a6d13ad869aefed
       size: 1695
   evaluate_model:
     cmd: python scripts/evaluate.py
     deps:
     - path: models/fitted_model.pkl
       hash: md5
-      md5: 859ea7437d7cee2b31be6592bc3caefe
+      md5: aec81031972ac6fc9a6d13ad869aefed
       size: 1695
     - path: scripts/evaluate.py
       hash: md5
-      md5: 784417605c250648509bd1d6bbc4e0d6
-      size: 1418
+      md5: c65a20041c6a24f1c676dd859b328a60
+      size: 1472
     params:
       params.yaml:
         index_col: customer_id
@@ -55,9 +59,10 @@ stages:
         - roc_auc
         n_jobs: -1
         n_splits: 5
+        one_hot_drop: if_binary
         target_col: target
     outs:
     - path: cv_results/cv_res.json
       hash: md5
-      md5: ceab6bd359565044e4821facdfeaf542
+      md5: 4f63923b55e270bfdf37c260481fcd76
       size: 76

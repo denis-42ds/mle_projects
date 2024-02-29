@@ -20,14 +20,14 @@ def fit_model():
 
     preprocessor = ColumnTransformer(
         [
-            ('cat', OneHotEncoder(drop='if_binary'), cat_features.columns.tolist()),
+            ('cat', OneHotEncoder(drop=params['one_hot_drop']), cat_features.columns.tolist()),
             ('num', StandardScaler(), num_features.columns.tolist())
         ],
         remainder='drop',
         verbose_feature_names_out=False
     )
 
-    model = LogisticRegression()
+    model = LogisticRegression(C=params['C'], penalty=params['penalty'], class_weight=params['class_weight'])
 
     pipeline = Pipeline(
         [
@@ -35,7 +35,7 @@ def fit_model():
             ('model', model)
         ]
     )
-    pipeline.fit(data, data['target'])
+    pipeline.fit(data, data[params['target_col']])
 
     os.makedirs('models', exist_ok=True)
     with open('models/fitted_model.pkl', 'wb') as fd:
