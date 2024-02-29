@@ -1,11 +1,11 @@
 # scripts/evaluate.py
 
+import os
+import yaml
+import json
+import joblib
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold, cross_validate
-import joblib
-import json
-import yaml
-import os
 
 def evaluate_model():
     with open('params.yaml', 'r') as fd:
