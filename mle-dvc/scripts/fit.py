@@ -39,7 +39,7 @@ def fit_model():
 
     os.makedirs('models', exist_ok=True)
     with open('models/fitted_model.pkl', 'wb') as fd:
-        joblib.dump(pipeline, fd)
+        joblib.dump(pipeline.named_steps['model'], fd)
 
 if __name__ == '__main__':
     fit_model()
