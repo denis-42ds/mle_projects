@@ -1,7 +1,8 @@
 .dvc/
 .dvcignore
-config.env
+.env
 .venv_dvc/
 catboost_info/
 data/
 models/
+.dvc/
