@@ -1,0 +1,9 @@
+# environments
+.env
+.venv_dvc/
+
+.dvc/
+catboost_info/
+cv_results/
+data/
+models/
