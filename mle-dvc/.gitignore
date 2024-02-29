@@ -1,4 +1,8 @@
-__pycache__/
-.ipynb_checkpoints/
+.dvc/
+.dvcignore
 .env
 .venv_dvc/
+catboost_info/
+data/
+models/
+.dvc/
