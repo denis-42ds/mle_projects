@@ -1,8 +1,10 @@
-.dvc/
-.dvcignore
+# environments
 .env
 .venv_dvc/
+.dvcignore
+.dvc/
+
+# data
 catboost_info/
 data/
 models/
-.dvc/
