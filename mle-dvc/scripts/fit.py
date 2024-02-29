@@ -16,23 +16,18 @@ def fit_model():
     data = pd.read_csv('data/initial_data.csv')
 
     cat_features = data.select_dtypes(include='object')
-    potential_binary_features = cat_features.nunique() == 2
-
-    binary_cat_features = cat_features[potential_binary_features[potential_binary_features].index]
-    other_cat_features = cat_features[potential_binary_features[~potential_binary_features].index]
     num_features = data.select_dtypes(['float'])
 
     preprocessor = ColumnTransformer(
         [
-            ('binary', OneHotEncoder(drop='if_binary'), binary_cat_features.columns.tolist()),
-            ('cat', OneHotEncoder(), other_cat_features.columns.tolist()),
+            ('cat', OneHotEncoder(drop='if_binary'), cat_features.columns.tolist()),
             ('num', StandardScaler(), num_features.columns.tolist())
         ],
         remainder='drop',
         verbose_feature_names_out=False
     )
 
-    model = LogisticRegression(C=1, penalty='l2')
+    model = LogisticRegression()
 
     pipeline = Pipeline(
         [
