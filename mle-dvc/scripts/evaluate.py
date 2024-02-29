@@ -26,6 +26,8 @@ def evaluate_model():
         verbose_feature_names_out=False
     )
 
+    preprocessor.fit(data)
+
     with open('models/fitted_model.pkl', 'rb') as fd:
         model = joblib.load(fd)
 

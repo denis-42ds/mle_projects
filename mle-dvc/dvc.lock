@@ -41,12 +41,12 @@ stages:
     deps:
     - path: models/fitted_model.pkl
       hash: md5
-      md5: 3c2fab28afbf7632b77afb25775f2504
-      size: 11022
+      md5: 859ea7437d7cee2b31be6592bc3caefe
+      size: 1695
     - path: scripts/evaluate.py
       hash: md5
-      md5: 3e131c46a272ee9e36871bdd9b78cf07
-      size: 870
+      md5: 784417605c250648509bd1d6bbc4e0d6
+      size: 1418
     params:
       params.yaml:
         index_col: customer_id
@@ -59,5 +59,5 @@ stages:
     outs:
     - path: cv_results/cv_res.json
       hash: md5
-      md5: 6475334a348c4b18ccbf4435b6f2f527
-      size: 77
+      md5: ceab6bd359565044e4821facdfeaf542
+      size: 76
