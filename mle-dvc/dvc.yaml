@@ -18,6 +18,8 @@ stages:
       - target_col
       - one_hot_drop
       - class_weight
+      - C
+      - penalty
     outs:
       - models/fitted_model.pkl
   evaluate_model:

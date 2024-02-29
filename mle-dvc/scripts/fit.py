@@ -1,13 +1,13 @@
 # scripts/fit.py
 
-import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.linear_model import LogisticRegression
-import yaml
 import os
+import yaml
 import joblib
+import pandas as pd
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
 
 def fit_model():
     with open('params.yaml', 'r') as fd:
@@ -25,14 +25,14 @@ def fit_model():
     preprocessor = ColumnTransformer(
         [
             ('binary', OneHotEncoder(drop='if_binary'), binary_cat_features.columns.tolist()),
-            ('cat', OneHotEncoder(drop='if_binary'), other_cat_features.columns.tolist()),
+            ('cat', OneHotEncoder(), other_cat_features.columns.tolist()),
             ('num', StandardScaler(), num_features.columns.tolist())
         ],
         remainder='drop',
         verbose_feature_names_out=False
     )
 
-    model = LogisticRegression(class_weight='balanced')
+    model = LogisticRegression(C=1, penalty='l2')
 
     pipeline = Pipeline(
         [
