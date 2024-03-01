@@ -15,14 +15,14 @@ def evaluate_model():
     with open('models/fitted_model.pkl', 'rb') as fd:
         pipeline = joblib.load(fd)
 
-    cv_strategy = StratifiedKFold(n_splits=5)
+    cv_strategy = StratifiedKFold(n_splits=params['n_splits'])
     cv_res = cross_validate(
         pipeline,
-        data,
-        data['target'],
+        data.drop(params['target_col'], axis=1),
+        data[params['target_col']],
         cv=cv_strategy,
-        n_jobs=-1,
-        scoring=['f1', 'roc_auc']
+        n_jobs=params['n_jobs'],
+        scoring=params['metrics']
     )
     for key, value in cv_res.items():
         cv_res[key] = round(value.mean(), 3)
