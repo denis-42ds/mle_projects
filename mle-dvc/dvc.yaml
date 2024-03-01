@@ -17,8 +17,8 @@ stages:
       - index_col
       - target_col
       - one_hot_drop
+      - auto_class_weights
       - class_weight
-      - class_weights
       - C
       - penalty
     outs:
@@ -31,7 +31,6 @@ stages:
     params:
       - index_col
       - target_col
-      - one_hot_drop
       - n_splits
       - n_jobs
       - metrics

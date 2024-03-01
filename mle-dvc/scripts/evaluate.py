@@ -5,8 +5,6 @@ import yaml
 import json
 import joblib
 import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.model_selection import StratifiedKFold, cross_validate
 
 def evaluate_model():
@@ -14,27 +12,13 @@ def evaluate_model():
         params = yaml.safe_load(fd)
 
     data = pd.read_csv('data/initial_data.csv')
-    cat_features = data.select_dtypes(include='object')
-    num_features = data.select_dtypes(['float'])
-
-    preprocessor = ColumnTransformer(
-        [
-            ('cat', OneHotEncoder(drop=params['one_hot_drop']), cat_features.columns.tolist()),
-            ('num', StandardScaler(), num_features.columns.tolist())
-        ],
-        remainder='drop',
-        verbose_feature_names_out=False
-    )
-
-    preprocessor.fit(data)
-
     with open('models/fitted_model.pkl', 'rb') as fd:
-        model = joblib.load(fd)
+        pipeline = joblib.load(fd)
 
     cv_strategy = StratifiedKFold(n_splits=params['n_splits'])
     cv_res = cross_validate(
-        model,
-        preprocessor.transform(data),
+        pipeline,
+        data.drop(params['target_col'], axis=1),
         data[params['target_col']],
         cv=cv_strategy,
         n_jobs=params['n_jobs'],

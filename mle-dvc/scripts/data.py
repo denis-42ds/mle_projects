@@ -22,7 +22,7 @@ def create_connection():
 def get_data():
     with open('params.yaml', 'r') as fd:
         params = yaml.safe_load(fd)
-
+    
     conn = create_connection()
     data = pd.read_sql('select * from clean_users_churn', conn, index_col=params['index_col'])
     conn.dispose()
