@@ -28,8 +28,8 @@ stages:
       size: 823592
     - path: scripts/fit.py
       hash: md5
-      md5: d52fd11eca242c9f7c43b989bf44de5b
-      size: 1734
+      md5: 5928381c1f813bcf3e7f4d4812489da1
+      size: 1726
     params:
       params.yaml:
         C: 1.0
@@ -42,18 +42,14 @@ stages:
     outs:
     - path: models/fitted_model.pkl
       hash: md5
-      md5: 1bf15bfbfdde9edc262eeac3c3c971ab
+      md5: 757aae7f8a7fa1b7ffa3b4c1878ef0d3
       size: 1004799
-      cloud:
-        my_s3_storage:
-          etag: 1bf15bfbfdde9edc262eeac3c3c971ab
-          version_id: 000612D5EAF1CF32
   evaluate_model:
     cmd: python scripts/evaluate.py
     deps:
     - path: models/fitted_model.pkl
       hash: md5
-      md5: 1bf15bfbfdde9edc262eeac3c3c971ab
+      md5: 757aae7f8a7fa1b7ffa3b4c1878ef0d3
       size: 1004799
     - path: scripts/evaluate.py
       hash: md5
@@ -71,9 +67,5 @@ stages:
     outs:
     - path: cv_results/cv_res.json
       hash: md5
-      md5: 3389c98d98ecb708e9d9a70923f775b9
-      size: 77
-      cloud:
-        my_s3_storage:
-          etag: 3389c98d98ecb708e9d9a70923f775b9
-          version_id: 000612D5EAF08296
+      md5: 22551020a6d766f73d0c4b141ff2e320
+      size: 78
