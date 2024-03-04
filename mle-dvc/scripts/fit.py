@@ -42,7 +42,7 @@ def fit_model():
             ('model', model)
         ]
     )
-    pipeline.fit(data, data[params['target_col']])  # .drop(params['target_col'], axis=1)
+    pipeline.fit(data.drop(params['target_col'], axis=1), data[params['target_col']])
 
     os.makedirs('models', exist_ok=True)
     with open('models/fitted_model.pkl', 'wb') as fd:
