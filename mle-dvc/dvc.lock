@@ -44,6 +44,10 @@ stages:
       hash: md5
       md5: 757aae7f8a7fa1b7ffa3b4c1878ef0d3
       size: 1004799
+      cloud:
+        my_s3_storage:
+          etag: 757aae7f8a7fa1b7ffa3b4c1878ef0d3
+          version_id: 000612D68F4819C8
   evaluate_model:
     cmd: python scripts/evaluate.py
     deps:
@@ -69,3 +73,7 @@ stages:
       hash: md5
       md5: 22551020a6d766f73d0c4b141ff2e320
       size: 78
+      cloud:
+        my_s3_storage:
+          etag: 22551020a6d766f73d0c4b141ff2e320
+          version_id: 000612D68F4736FB
