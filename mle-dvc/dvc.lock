@@ -24,8 +24,8 @@ stages:
       size: 823592
     - path: scripts/fit.py
       hash: md5
-      md5: b28d0615d454558ce9f1d4cf70cc2fba
-      size: 1403
+      md5: 4da95f4a24d2187db9a8dc2dc54710a9
+      size: 1738
     params:
       params.yaml:
         C: 1.0
@@ -38,19 +38,19 @@ stages:
     outs:
     - path: models/fitted_model.pkl
       hash: md5
-      md5: 88107d470ebe42f6c6d72dac0fb49601
-      size: 11006
+      md5: 71bcd27fb8bac6df82127e5db27ed125
+      size: 1004815
   evaluate_model:
     cmd: python scripts/evaluate.py
     deps:
     - path: models/fitted_model.pkl
       hash: md5
-      md5: 88107d470ebe42f6c6d72dac0fb49601
-      size: 11006
+      md5: 71bcd27fb8bac6df82127e5db27ed125
+      size: 1004815
     - path: scripts/evaluate.py
       hash: md5
-      md5: fd2578ed03c56e6cb90ff7c4aced7b55
-      size: 948
+      md5: 767bb5256bc8ff23ff9c88ec3e7e3efb
+      size: 952
     params:
       params.yaml:
         index_col: customer_id
@@ -63,5 +63,5 @@ stages:
     outs:
     - path: cv_results/cv_res.json
       hash: md5
-      md5: 4a7d5f1a1fcc6d6af995e4064ebc4965
-      size: 77
+      md5: 7f069dfdb6c539e3757932d2eff310bc
+      size: 78
