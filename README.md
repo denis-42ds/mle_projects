@@ -1,5 +1,7 @@
 # Проекты программы "Machine Learning Engineer"
 
-## [mle-airflow](https://github.com/denis-42ds/mle_projects/tree/mle/mle-airflow)
+## [project1: development_of_data_preparation_and_model_training_pipelines](https://github.com/denis-42ds/mle_projects/tree/mle/project_air_dvc)
 
-## [mle-dvc](https://github.com/denis-42ds/mle_projects/tree/mle/mle-dvc)
+## [lab2: mle-dvc](https://github.com/denis-42ds/mle_projects/tree/mle/mle-dvc)
+
+## [lab1: mle-airflow](https://github.com/denis-42ds/mle_projects/tree/mle/mle-airflow)
