@@ -58,11 +58,11 @@ def clean_churn_dataset():
 
     @task()
     def transform(data: pd.DataFrame):
-        # обработка дуликатов
+        # обработка дубликатов
         feature_cols = data.columns.drop('customer_id').tolist()
         is_duplicated_features = data.duplicated(subset=feature_cols, keep=False)
         data = data[~is_duplicated_features].reset_index(drop=True)
-        
+
         # обработка пропусков
         cols_with_nans = data.isnull().sum()
         cols_with_nans = cols_with_nans[cols_with_nans > 0].index.drop('end_date')
@@ -72,12 +72,12 @@ def clean_churn_dataset():
             elif data[col].dtype == 'object':
                 fill_value = data[col].mode().iloc[0]
             data[col] = data[col].fillna(fill_value)
-        
+
         # обработка выбросов
         num_cols = data.select_dtypes(['float']).columns
         threshold = 1.5
         potential_outliers = pd.DataFrame()
-        
+
         for col in num_cols:
             Q1 = data[col].quantile(0.25)
             Q3 = data[col].quantile(0.75)
@@ -87,7 +87,7 @@ def clean_churn_dataset():
             upper = Q3 + margin
             potential_outliers[col] = ~data[col].between(lower, upper)
         outliers = potential_outliers.any(axis=1)
-        data = data[~outliers]        
+        data = data[~outliers]
         return data
 
     @task()
@@ -101,7 +101,7 @@ def clean_churn_dataset():
             replace_index=['customer_id'],
             rows=data.values.tolist()
     )
-    
+
     create_table()
     data = extract()
     transformed_data = transform(data)

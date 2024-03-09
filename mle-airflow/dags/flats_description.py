@@ -5,7 +5,7 @@ from airflow.providers.telegram.hooks.telegram import TelegramHook
 def send_telegram_success_message(context):
     hook = TelegramHook(telegram_conn_id="status_bot",
                         chat_id="-1001841798624")
-    
+
     run_id = context['run_id']
     task_instance_key_str = context['task_instance_key_str']
 
@@ -15,7 +15,7 @@ def send_telegram_success_message(context):
 def send_telegram_failure_message(context):
     hook = TelegramHook(telegram_conn_id="status_bot",
                         chat_id="-1001841798624")
-    
+
     run_id = context['run_id']
     task_instance_key_str = context['task_instance_key_str']
 
@@ -35,7 +35,7 @@ def prepare_flats_dataset():
     import pandas as pd
     import numpy as np
     from airflow.providers.postgres.hooks.postgres import PostgresHook
-    
+
     @task()
     def create_table():
         import sqlalchemy
@@ -43,7 +43,7 @@ def prepare_flats_dataset():
         hook = PostgresHook('destination_db')
         db_conn = hook.get_sqlalchemy_engine()
         metadata = sqlalchemy.MetaData()
-    
+
         flats_description = Table('flats_description', metadata,
                                   Column('flat_id', Integer, primary_key=True),
                                   Column('floor', Integer),
@@ -64,10 +64,10 @@ def prepare_flats_dataset():
                                   Column('has_elevator', Boolean),
                                   UniqueConstraint('flat_id', name='uq_flat_id')
                                  )
-    
+
         if not sqlalchemy.inspect(db_conn).has_table(flats_description.name):
             metadata.create_all(db_conn)
-        
+
     @task()
     def extract(**kwargs):
         hook = PostgresHook('destination_db')
@@ -85,6 +85,30 @@ def prepare_flats_dataset():
 
     @task()
     def transform(data: pd.DataFrame):
+        data_types = {
+            'flat_id': 'Int64',
+            'floor': 'Int64',
+            'is_apartment': 'boolean',
+            'kitchen_area': 'float64',
+            'living_area': 'float64',
+            'rooms': 'Int64',
+            'studio': 'boolean',
+            'total_area': 'float64',
+            'price': 'Int64',
+            'build_year': 'Int64',
+            'building_type_int': 'Int64',
+            'latitude': 'float64',
+            'longitude': 'float64',
+            'ceiling_height': 'float64',
+            'flats_count': 'Int64',
+            'floors_total': 'Int64',
+            'has_elevator': 'boolean'
+        }
+
+        for column, dtype in data_types.items():
+            if column in data.columns:
+                data[column] = data[column].astype(dtype)
+
         return data
 
     @task()
@@ -95,8 +119,7 @@ def prepare_flats_dataset():
             replace=True,
             target_fields=data.columns.tolist(),
             replace_index=['flat_id'],
-            rows=data.values.tolist(),
-            data_types={'price': 'bigint'}
+            rows=data.values.tolist()
         )
 
     create_table_task = create_table()
