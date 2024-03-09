@@ -78,3 +78,6 @@ buildings.id = flats.building_id
   - код обучения, разбитый на шаги,
   - файл dvc.yaml,
   - файл params.yaml.
+
+**Описание файлов проекта**
+- `flats_description.py` - DAG для сбора данных, находится в директории [dags](https://github.com/denis-42ds/mle_projects/tree/master/mle-airflow/dags)
