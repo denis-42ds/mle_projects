@@ -80,4 +80,10 @@ buildings.id = flats.building_id
   - файл params.yaml.
 
 **Описание файлов проекта**
-- `flats_description.py` - DAG для сбора данных, находится в директории [dags](https://github.com/denis-42ds/mle_projects/tree/master/mle-airflow/dags)
+- `flats_description.py` - DAG для сбора данных: находится в директории [dags](https://github.com/denis-42ds/mle_projects/tree/master/mle-airflow/dags)
+- `clean_flats.py` - DAG для очистки данных по квартирам: находится в директории [dags](https://github.com/denis-42ds/mle_projects/tree/master/mle-airflow/dags)
+
+**Отчёт по выполнению проекта**
+1. При помощи Airflow DAG в БД создана таблица `flats_description`
+2. Данные проанализированы на наличие наиболее распространённых проблем: дубликатов, пропусков и выбросов
+3. При помощи Airflow DAG в БД создана очищенная таблица `clean_flats`
