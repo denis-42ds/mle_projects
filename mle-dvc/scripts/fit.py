@@ -33,7 +33,7 @@ def fit_model():
         verbose_feature_names_out=False
     )
 
-    model = model = CatBoostClassifier(auto_class_weights=params['auto_class_weights'])
+    model = CatBoostClassifier(auto_class_weights=params['auto_class_weights'])
 
     pipeline = Pipeline(
         [

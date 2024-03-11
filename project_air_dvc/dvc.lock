@@ -1,0 +1,75 @@
+schema: '2.0'
+stages:
+  get_data:
+    cmd: python scripts/data.py
+    deps:
+    - path: scripts/data.py
+      hash: md5
+      md5: 621af4ba3eb50803228fda4d4e59ca64
+      size: 1012
+    params:
+      params.yaml:
+        index_col: flat_id
+    outs:
+    - path: data/project_initial_data.csv
+      hash: md5
+      md5: 3b4416001e3deca352166b55c39f2e19
+      size: 13198740
+      cloud:
+        my_s3_storage:
+          etag: 3b4416001e3deca352166b55c39f2e19
+          version_id: 0006135E953EC921
+  fit_model:
+    cmd: python scripts/fit.py
+    deps:
+    - path: data/project_initial_data.csv
+      hash: md5
+      md5: 3b4416001e3deca352166b55c39f2e19
+      size: 13198740
+    - path: scripts/fit.py
+      hash: md5
+      md5: 9102757e9e7db3a2d52af8b85c7f72e6
+      size: 1255
+    params:
+      params.yaml:
+        index_col: flat_id
+        one_hot_drop: if_binary
+        target_col: price
+    outs:
+    - path: models/project_fitted_model.pkl
+      hash: md5
+      md5: 697b8453df13bfcd51a7c0c968ee25d9
+      size: 1094529
+      cloud:
+        my_s3_storage:
+          etag: 697b8453df13bfcd51a7c0c968ee25d9
+          version_id: 0006135E953BDBDD
+  evaluate_model:
+    cmd: python scripts/evaluate.py
+    deps:
+    - path: models/project_fitted_model.pkl
+      hash: md5
+      md5: 697b8453df13bfcd51a7c0c968ee25d9
+      size: 1094529
+    - path: scripts/evaluate.py
+      hash: md5
+      md5: 901b9007938975a80d0bf1abc873fd95
+      size: 980
+    params:
+      params.yaml:
+        index_col: flat_id
+        metrics:
+        - neg_mean_squared_error
+        - neg_mean_absolute_error
+        n_jobs: -1
+        n_splits: 5
+        target_col: price
+    outs:
+    - path: cv_results/project_cv_res.json
+      hash: md5
+      md5: 6027ead560d915c130eb481785d9b74c
+      size: 138
+      cloud:
+        my_s3_storage:
+          etag: 6027ead560d915c130eb481785d9b74c
+          version_id: 0006135E9531A448
