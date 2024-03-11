@@ -1,8 +1,7 @@
 catboost_info/
 data/
-mp_venv/
-__pycache__/
+.pr1_venv/
 .git/
-.ipynb_checkpoints/
+models/
 
 .env
