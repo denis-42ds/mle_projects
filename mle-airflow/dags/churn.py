@@ -11,7 +11,7 @@ def prepare_churn_dataset():
     import pandas as pd
     import numpy as np
     from airflow.providers.postgres.hooks.postgres import PostgresHook
-    
+
     @task()
     def create_table():
         import sqlalchemy
@@ -19,7 +19,7 @@ def prepare_churn_dataset():
         hook = PostgresHook('destination_db')
         db_conn = hook.get_sqlalchemy_engine()
         metadata = sqlalchemy.MetaData()
-    
+
         users_churn = Table('users_churn', metadata,
                             Column('id', Integer, primary_key=True),
                             Column('customer_id', String, unique=True),
@@ -45,10 +45,10 @@ def prepare_churn_dataset():
                             Column('target', Integer),
                             UniqueConstraint('customer_id', name='uq_customer_id')
                            )
-    
+
         if not sqlalchemy.inspect(db_conn).has_table(users_churn.name):
-            metadata.create_all(db_conn) 
-        
+            metadata.create_all(db_conn)
+
     @task()
     def extract(**kwargs):
 
