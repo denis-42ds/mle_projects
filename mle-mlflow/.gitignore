@@ -1,6 +1,8 @@
 # .sh with credentials
 run_mlflow_server_locally_psql_s3.sh
+run_mlf_srvr_loc_psql_s3.sh
 
+mlruns/
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
