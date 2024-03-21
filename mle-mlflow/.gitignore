@@ -7,5 +7,8 @@ catboost_info/
 data/
 mlflow_experiments_store/
 mlflow_experiments_store_sqlite/
+mlflow_experiments_store/0/
+mle-mlflow/mlflow_experiments_store_sqlite/0/2b6cd413359e4aaea8ccc25a099b86bb/artifacts/test_artifact_sqlite/
 mlruns/
 mydb.sqlite
+test_artifact.txt
