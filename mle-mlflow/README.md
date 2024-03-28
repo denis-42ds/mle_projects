@@ -10,6 +10,8 @@
 - Получение результатов экспериментов из базы данных и S3
 - Проведение EDA
 - Кодирование признаков различных типов
+- Автогенерация признаков
+- Методы отбора признаков
 
 ## Описание рабочих файлов:
 - `fit_model.py` - скрипт для обучения модели
@@ -20,3 +22,9 @@
 - `run_mlflow_server_locally_psql_s3.sh` - скрипт для запуска MLflow локально с БД PostgreSQL, хранилищем S3
 - `run_mlflow_server_locally_sqlite.sh` - скрипт для запуска MLflow локально с БД SQLite
 - `assets` - директория, в которой хранятся артефакты, полученные в ходе EDA
+-  `fs_assets` - директория, в которой хранятся артефакты после отбора признаков
+
+## Используемые инструменты:
+- Python: joblib, mlflow, numpy, pandas, seaborn, psycopg2, matplotlib, dotenv, sklearn, catboost, autofeat, category_encoders, mlxtend
+- PostgreSQL
+- Jupyter lab
