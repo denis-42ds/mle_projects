@@ -5,6 +5,7 @@ MLFLOW_S3ENDPOINT_URL/
 MLFLOW_S3_ENDPOINT_URL/
 catboost_info/
 data/
+local.study.db
 mlflow_experiments_store/
 mlflow_experiments_store_sqlite/
 mlflow_experiments_store/0/
