@@ -1,5 +1,7 @@
 # Проекты программы "Machine Learning Engineer"
 
+## [project2: improving_the_basline_model](https://github.com/denis-42ds/mle-project-sprint-2-v001/tree/main)
+
 ## [lab3: mle-mlflow](https://github.com/denis-42ds/mle_projects/tree/mle/mle-mlflow)
 
 ## [project1: development_of_data_preparation_and_model_training_pipelines](https://github.com/denis-42ds/mle_projects/tree/mle/project_air_dvc)
