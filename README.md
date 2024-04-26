@@ -1,5 +1,7 @@
 # Проекты программы "Machine Learning Engineer"
 
+## [lab4: mle-fastapi](https://github.com/denis-42ds/mle_projects/tree/mle/mle-fastapi)
+
 ## [project2: improving_the_basline_model](https://github.com/denis-42ds/mle-project-sprint-2-v001/tree/main)
 
 ## [lab3: mle-mlflow](https://github.com/denis-42ds/mle_projects/tree/mle/mle-mlflow)

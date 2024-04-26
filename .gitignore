@@ -1,2 +1,6 @@
 .env
-.dvc/
+run_remote_airflow_local.sh
+run_remote_app_local.sh
+run_remote_jupyter_local.sh
+run_remote_machine.sh
+run_remote_mlflow_local.sh
