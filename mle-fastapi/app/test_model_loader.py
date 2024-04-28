@@ -15,6 +15,6 @@ def load_churn_model(model_path: str):
 
 if __name__ == "__main__":
     # загрузка модели
-    model = load_churn_model(model_path='models/catboost_churn_model.bin')
+    model = load_churn_model(model_path='../models/catboost_churn_model.bin')
     # вывод параметров модели
     print(f"Model parameter names: {model.feature_names_}")
