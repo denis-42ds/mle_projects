@@ -1,5 +1,9 @@
 # Проекты программы "Machine Learning Engineer"
 
+## [lab7: mle-recsys](https://github.com/denis-42ds/mle_projects/tree/mle/mle-recsys)
+
+## [project3: release of the model into production](https://github.com/denis-42ds/mle_project_3/tree/main)
+
 ## [lab6: mle-monitoring](https://github.com/denis-42ds/mle_projects/tree/mle/mle-monitoring)
 
 ## [lab5: mle-docker](https://github.com/denis-42ds/mle_projects/tree/mle/mle-docker)
