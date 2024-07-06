@@ -16,7 +16,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-### Запуск микросервиса
+### Запуск микросервиса для получения рекомендаций
 
 ```bash
 cd services
