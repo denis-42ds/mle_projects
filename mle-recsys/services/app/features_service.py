@@ -1,3 +1,4 @@
+# uvicorn features_service:app --port 8010
 import logging
 from contextlib import asynccontextmanager
 
