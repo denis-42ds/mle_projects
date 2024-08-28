@@ -1,5 +1,7 @@
 # Проекты программы "Machine Learning Engineer"
 
+## [final_project: eCommerce Product Recommendations](https://github.com/denis-42ds/mle-pr-final)
+
 ## [lab8: mle-uplift](https://github.com/denis-42ds/mle_projects/tree/mle/mle-uplift)
 
 ## [project4: creating a recommender system](https://github.com/denis-42ds/mle-project-sprint-4-v001)
